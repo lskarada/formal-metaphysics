@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metaphysical Collider — Plato's 6-Axiom Formal Laboratory (Lean 4)</title>
+  <meta name="description" content="Toggle 6 axioms from Plato, Aristotle, Leibniz, and Zalta to collide metaphysical theories across 64 kernel-verified Lean 4 universes." />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Optional privacy-preserving analytics for Gate 2 launch (uncomment and insert token before deploy):
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_TOKEN"}'></script>
+  -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-kicker">
+          <span class="badge badge-arena">Arena 1 · Universals &amp; Reality</span>
+          <span class="badge badge-verified" id="meta-verified">64 / 64 Lean 4 Kernel-Verified · Zero sorry</span>
+        </div>
+        <h1>Metaphysical Collider</h1>
+        <p class="subtitle">
+          Toggle six formal axioms from Plato, Aristotle, Leibniz, and Zalta to inspect machine-checked proofs and minimal verified universes.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="btn-ontology" title="Inspect PlatoWorld and all 6 axioms in Lean 4">
+          Inspect Lean Ontology
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-copy-link" title="Copy permalink to current axiom configuration">
+          <span id="copy-link-label">Copy Link</span>
+          <code class="mask-pill" id="header-mask">#101110</code>
+        </button>
+      </div>
+    </header>
+
+    <section class="preset-bar" aria-label="Guided presets">
+      <div class="preset-bar-head">
+        <span class="section-eyebrow">Guided Phase Transitions</span>
+        <span class="preset-hint" id="preset-tagline">Click a preset or toggle any axiom below</span>
+      </div>
+      <div class="preset-list" id="preset-list"></div>
+    </section>
+
+    <main class="collider-grid">
+      <!-- LEFT COLUMN: AXIOM SWITCHBOARD -->
+      <aside class="panel switchboard-panel" aria-label="Axiom Switchboard">
+        <div class="panel-header">
+          <div>
+            <h2>Axiom Switchboard</h2>
+            <p class="panel-sub">6 colliding axioms · 2<sup>6</sup> = 64 universes</p>
+          </div>
+          <button type="button" class="btn-link" id="btn-reset">Reset all OFF</button>
+        </div>
+
+        <button type="button" class="baseline-card" id="btn-baseline">
+          <span class="baseline-tag">Ambient Baseline · Always ON</span>
+          <span class="baseline-text">
+            &ge; 2 distinct concrete <code>Large</code> particulars (<em>Parmenides</em> 132a)
+          </span>
+          <span class="baseline-action">View <code>PlatoWorld</code> &rarr;</span>
+        </button>
+
+        <div class="axiom-list" id="axiom-list"></div>
+
+        <div class="epistemic-note">
+          <strong>Epistemic scope:</strong> Lean does not "refute" historical philosophers. Under this explicit formalization (<code>PlatoWorld</code>), these theorems and minimal models follow deductively—fork the <code>.lean</code> source to test alternative readings.
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: REGIME + MINIMAL UNIVERSE SVG + CONSEQUENCES -->
+      <section class="workspace-col">
+        <!-- Regime Banner -->
+        <div class="panel regime-panel" id="regime-panel" data-regime="finite">
+          <div class="regime-top">
+            <div class="regime-title-group">
+              <span class="regime-pill" id="regime-pill">FINITE MODEL</span>
+              <span class="regime-index" id="regime-index">Mask #101110 · Universe 46 / 64</span>
+            </div>
+            <div class="regime-stat">
+              <span class="stat-label">Minimal Size</span>
+              <span class="stat-value" id="min-size-value">Fin 3</span>
+            </div>
+          </div>
+          <p class="regime-summary" id="regime-summary"></p>
+          <div class="regime-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-view-proof">
+              View Verbatim Lean 4 Proof
+            </button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-view-witness">
+              Inspect Minimal Witness
+            </button>
+          </div>
+        </div>
+
+        <!-- Minimal Verified Universe Visualizer -->
+        <div class="panel canvas-panel">
+          <div class="panel-header canvas-header">
+            <div>
+              <h2 id="canvas-title">Minimal Verified Universe</h2>
+              <p class="panel-sub" id="canvas-subtitle">Fixed-slot kernel witness</p>
+            </div>
+            <div class="canvas-legend" aria-label="Diagram legend">
+              <span class="legend-item"><span class="swatch swatch-concrete"></span>Concrete Large</span>
+              <span class="legend-item"><span class="swatch swatch-form"></span>Form</span>
+              <span class="legend-item"><span class="swatch swatch-sp"></span>Self-Predicating</span>
+              <span class="legend-item"><span class="swatch swatch-cum"></span>Cumulative arc (<em>x</em> &lt; <em>y</em>)</span>
+            </div>
+          </div>
+
+          <div class="svg-stage" id="svg-stage">
+            <svg id="universe-svg" viewBox="0 0 700 340" role="img" aria-label="Minimal verified universe diagram">
+              <defs>
+                <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge-primary)" />
+                </marker>
+                <marker id="arrow-diff" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent-leibniz)" />
+                </marker>
+                <marker id="arrow-loop" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent-sp)" />
+                </marker>
+                <marker id="arrow-cum" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--edge-cumulative)" />
+                </marker>
+                <pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="var(--grid-dot)" />
+                </pattern>
+              </defs>
+
+              <rect x="0" y="0" width="700" height="340" fill="url(#dot-grid)" rx="10" />
+
+              <!-- Edge layer (rendered deterministically for active slots) -->
+              <g id="svg-edges"></g>
+
+              <!-- Fixed semantic node slots (CSS-transitioned opacity & transform) -->
+              <g id="svg-nodes">
+                <!-- Slot: sphere1 -->
+                <g class="node-slot node-concrete" data-slot="sphere1" transform="translate(96, 154)">
+                  <circle class="node-sp-ring" r="33" />
+                  <circle class="node-shape" r="27" />
+                  <text class="node-label" y="2">Sphere₁</text>
+                  <text class="node-tag" y="45">Concrete · Large</text>
+                </g>
+
+                <!-- Slot: sphere2 -->
+                <g class="node-slot node-concrete" data-slot="sphere2" transform="translate(96, 254)">
+                  <circle class="node-sp-ring" r="33" />
+                  <circle class="node-shape" r="27" />
+                  <text class="node-label" y="2">Sphere₂</text>
+                  <text class="node-tag" y="45">Concrete · Large</text>
+                </g>
+
+                <!-- Slot: form_diff (top-left lane, zero edge crossings with all topologies) -->
+                <g class="node-slot node-form node-diff" data-slot="form_diff" transform="translate(116, 56)">
+                  <rect class="node-shape" x="-22" y="-22" width="44" height="44" rx="7" transform="rotate(45)" />
+                  <text class="node-label" y="3">F_Diff</text>
+                  <text class="node-tag node-tag-start" x="38" y="4">Form_Diff · &not;Large</text>
+                </g>
+
+                <!-- Slot: form_large (single Form of Largeness in Fin 3 / Fin 4) -->
+                <g class="node-slot node-form node-large-form" data-slot="form_large" transform="translate(370, 204)">
+                  <rect class="node-sp-ring" x="-30" y="-30" width="60" height="60" rx="10" transform="rotate(45)" />
+                  <rect class="node-shape" x="-24" y="-24" width="48" height="48" rx="8" transform="rotate(45)" />
+                  <text class="node-label" y="3">F_Large</text>
+                  <text class="node-tag" id="form-large-tag" y="50">Form · Encodes Large</text>
+                </g>
+
+                <!-- Slot: tower1 (F₁ in Nat cumulative tower) -->
+                <g class="node-slot node-form node-tower" data-slot="tower1" transform="translate(282, 204)">
+                  <rect class="node-sp-ring" x="-27" y="-27" width="54" height="54" rx="9" transform="rotate(45)" />
+                  <rect class="node-shape" x="-21" y="-21" width="42" height="42" rx="7" transform="rotate(45)" />
+                  <text class="node-label" y="3">F₁</text>
+                  <text class="node-tag" y="44">Large · Encodes</text>
+                </g>
+
+                <!-- Slot: tower2 (F₂ in Nat cumulative tower) -->
+                <g class="node-slot node-form node-tower" data-slot="tower2" transform="translate(432, 204)">
+                  <rect class="node-sp-ring" x="-27" y="-27" width="54" height="54" rx="9" transform="rotate(45)" />
+                  <rect class="node-shape" x="-21" y="-21" width="42" height="42" rx="7" transform="rotate(45)" />
+                  <text class="node-label" y="3">F₂</text>
+                  <text class="node-tag" y="44">Large · Encodes</text>
+                </g>
+
+                <!-- Slot: tower3 (F₃ in Nat cumulative tower) -->
+                <g class="node-slot node-form node-tower" data-slot="tower3" transform="translate(582, 204)">
+                  <rect class="node-sp-ring" x="-27" y="-27" width="54" height="54" rx="9" transform="rotate(45)" />
+                  <rect class="node-shape" x="-21" y="-21" width="42" height="42" rx="7" transform="rotate(45)" />
+                  <text class="node-label" y="3">F₃</text>
+                  <text class="node-tag" y="44">Large · Encodes</text>
+                </g>
+
+                <!-- Slot: tower_inf (… ∞ continuation) -->
+                <g class="node-slot node-infinity" data-slot="tower_inf" transform="translate(662, 204)">
+                  <text class="infinity-symbol" y="7">&hellip; &infin;</text>
+                  <text class="node-tag" y="30">Nat</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Empty-set / Contradiction Overlay -->
+            <div class="contradiction-overlay" id="contradiction-overlay" aria-live="polite">
+              <div class="contradiction-card">
+                <div class="contradiction-symbol">&empty;</div>
+                <h3>Inconsistent Axioms — No Universe Exists</h3>
+                <p id="contradiction-text"></p>
+                <div class="unsat-core-list" id="unsat-core-list"></div>
+                <div class="escape-hints" id="escape-hints"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-footer">
+            <code class="relation-rule" id="relation-rule"></code>
+            <span class="canvas-note" id="canvas-note"></span>
+          </div>
+        </div>
+
+        <!-- Active Proved Consequences -->
+        <div class="panel consequences-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Multi-Axiom Collision Theorems</h2>
+              <p class="panel-sub">Every badge strictly requires 2–4 axioms (premise necessity verified in Lean 4)</p>
+            </div>
+          </div>
+          <div class="theorem-grid" id="theorem-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Collapsible 64-Universe Phase Atlas -->
+    <details class="panel atlas-panel" id="atlas-panel">
+      <summary class="atlas-summary">
+        <div>
+          <h2>Complete 64-Universe Phase Atlas</h2>
+          <p class="panel-sub">52 Finite (16 Fin 2 · 26 Fin 3 · 10 Fin 4) &middot; 2 Infinite-Only (&infin;) &middot; 10 Inconsistent (&empty;)</p>
+        </div>
+        <span class="atlas-toggle-hint">Expand / Collapse</span>
+      </summary>
+      <div class="atlas-grid" id="atlas-grid"></div>
+    </details>
+
+    <footer class="site-footer">
+      <span>Metaphysical Collider · Pure Lean 4 (zero Mathlib, zero <code>sorry</code>)</span>
+      <span>Verify locally: <code>lake build &amp;&amp; lake exe export-data</code></span>
+    </footer>
+  </div>
+
+  <!-- VERBATIM PROOF DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="proof-drawer" id="proof-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-kicker" id="drawer-kicker">Verbatim Lean 4 Proof</span>
+        <h2 id="drawer-title">Theorem</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close proof drawer">&times;</button>
+    </div>
+
+    <div class="drawer-tabs" id="drawer-tabs" role="tablist"></div>
+
+    <div class="drawer-body">
+      <div class="drawer-prose" id="drawer-prose"></div>
+      <div class="code-box">
+        <div class="code-box-head">
+          <code class="code-location" id="code-location">MetaphysicalCollider/Theorems.lean</code>
+          <button type="button" class="btn-link" id="btn-copy-code">Copy Lean 4</button>
+        </div>
+        <pre class="lean-code"><code id="drawer-code"></code></pre>
+      </div>
+    </div>
+  </aside>
+
+  <script src="universes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

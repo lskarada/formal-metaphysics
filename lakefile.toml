@@ -1,0 +1,10 @@
+name = "formal_metaphysics"
+version = "0.1.0"
+defaultTargets = ["MetaphysicalCollider", "export-data"]
+
+[[lean_lib]]
+name = "MetaphysicalCollider"
+
+[[lean_exe]]
+name = "export-data"
+root = "Main"
