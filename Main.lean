@@ -115,16 +115,16 @@ private def axiomsJson : String :=
       ("bit", jNat 1), ("key", jStr "sp"), ("short", jStr "SP"),
       ("name", jStr "Plato: Self-Predication"),
       ("thinker", jStr "Plato"),
-      ("citation", jStr "Parmenides 132a6–b2 (OFF: Pelletier & Zalta 2000)"),
-      ("gloss", jStr "Every Form of Largeness is itself Large. Turning this OFF permits Zalta's encoding vs. exemplifying split."),
+      ("citation", jStr "Parmenides 132a6–b2 (OFF: Meinwald 1991; Pelletier & Zalta 2000)"),
+      ("gloss", jStr "Every Form of Largeness exemplifies Large. Turning this OFF keeps encoding (pros heauto) while dropping exemplifying (pros ta alla)."),
       ("formal", jStr "∀ f, EncodesLarge f → Large f")
     ],
     jObj [
       ("bit", jNat 2), ("key", jStr "ni"), ("short", jStr "NI"),
-      ("name", jStr "Plato: Non-Identity"),
+      ("name", jStr "Plato: Non-Self-Explanation"),
       ("thinker", jStr "Plato"),
-      ("citation", jStr "Parmenides 132a6–b2"),
-      ("gloss", jStr "No entity participates in itself."),
+      ("citation", jStr "Parmenides 132a6–b2 (cf. Vlastos 1954/1969; Cohen 1971)"),
+      ("gloss", jStr "No entity participates in itself (repaired Non-Identity / Non-Self-Explanation)."),
       ("formal", jStr "∀ x, ¬ Part x x")
     ],
     jObj [
@@ -137,18 +137,18 @@ private def axiomsJson : String :=
     ],
     jObj [
       ("bit", jNat 4), ("key", jStr "flat"), ("short", jStr "Flatness"),
-      ("name", jStr "Aristotle: Flatness"),
+      ("name", jStr "Aristotle: Type Flatness"),
       ("thinker", jStr "Aristotle"),
-      ("citation", jStr "Metaphysics Z.13 1038b8–15"),
-      ("gloss", jStr "Universals are not substances that participate in higher universals."),
+      ("citation", jStr "Metaphysics Z.13 1038b34–1039a3 (cf. SE 22 178b36)"),
+      ("gloss", jStr "Two-level flatness: Forms are not tode ti particulars that participate in higher Forms."),
       ("formal", jStr "∀ x f, Part x f → ¬ Form x")
     ],
     jObj [
       ("bit", jNat 5), ("key", jStr "leibniz"), ("short", jStr "Leibniz"),
-      ("name", jStr "Leibniz: Indiscernibles"),
+      ("name", jStr "Leibniz: Form-Grounded PII"),
       ("thinker", jStr "Leibniz"),
-      ("citation", jStr "Monadology §9 / Clarke IV §4"),
-      ("gloss", jStr "Two concrete particulars sharing Largeness and all Form participations must be identical."),
+      ("citation", jStr "Monadology §9 / Clarke IV §4 (Form-grounded property realism)"),
+      ("gloss", jStr "Assuming all differences among Large concrete particulars are Form-mediated, indiscernibles are identical."),
       ("formal", jStr "∀ x y, ¬Form x → ¬Form y → (Large x ↔ Large y) → (∀ f, Part x f ↔ Part y f) → x = y")
     ]
   ]
